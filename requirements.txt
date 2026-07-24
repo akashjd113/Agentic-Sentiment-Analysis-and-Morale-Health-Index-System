@@ -1,0 +1,11 @@
+streamlit
+pandas
+numpy
+pymongo
+python-dotenv
+scikit-learn
+gensim
+nltk
+langchain
+langchain-groq
+plotly

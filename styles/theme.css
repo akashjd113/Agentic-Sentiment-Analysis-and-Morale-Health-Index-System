@@ -1,0 +1,343 @@
+/* =========================================
+   GLOBAL APP
+========================================= */
+
+.stApp {
+    background-color: #080B12;
+    color: #F8FAFC;
+}
+
+/* Main content area */
+.main .block-container {
+    max-width: 1500px;
+    padding: 2rem 3rem 4rem 3rem;
+}
+
+
+/* =========================================
+   HIDE STREAMLIT DEFAULT UI
+========================================= */
+
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+section[data-testid="stSidebar"] {
+    background-color: #0D111A;
+    border-right: 1px solid #1F2937;
+}
+
+section[data-testid="stSidebar"] > div {
+    padding: 2rem 1rem;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+    padding: 10px 5px 25px 5px;
+}
+
+.brand-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.brand-subtitle {
+    font-size: 11px;
+    color: #7C8799;
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 24px 28px;
+
+    background: linear-gradient(
+        135deg,
+        #111827,
+        #0B1220
+    );
+
+    border: 1px solid #1F2937;
+    border-radius: 18px;
+
+    margin-bottom: 25px;
+}
+
+.dashboard-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.dashboard-subtitle {
+    font-size: 13px;
+    color: #8B95A7;
+    margin-top: 6px;
+}
+
+.system-status {
+    padding: 8px 14px;
+    border-radius: 20px;
+
+    background-color: rgba(34, 197, 94, 0.10);
+
+    border: 1px solid rgba(34, 197, 94, 0.25);
+
+    color: #4ADE80;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   KPI CARDS
+========================================= */
+
+.kpi-card {
+    background: linear-gradient(
+        145deg,
+        #111827,
+        #0D131F
+    );
+
+    border: 1px solid #1F2937;
+
+    border-radius: 16px;
+
+    padding: 22px;
+
+    min-height: 140px;
+
+    transition: all 0.25s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #334155;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.35);
+}
+
+.kpi-title {
+    font-size: 11px;
+
+    color: #7C8799;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+.kpi-value {
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: #FFFFFF;
+
+    margin-top: 10px;
+}
+
+.kpi-description {
+    font-size: 11px;
+
+    color: #4ADE80;
+
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.section-header {
+    font-size: 18px;
+
+    font-weight: 600;
+
+    color: #FFFFFF;
+
+    margin-top: 30px;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   CHART CONTAINER
+========================================= */
+
+.chart-card {
+    background-color: #0F1622;
+
+    border: 1px solid #1F2937;
+
+    border-radius: 16px;
+
+    padding: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   AI INSIGHTS
+========================================= */
+
+.ai-insight {
+    background: linear-gradient(
+        135deg,
+        rgba(59, 130, 246, 0.10),
+        rgba(139, 92, 246, 0.08)
+    );
+
+    border: 1px solid
+        rgba(99, 102, 241, 0.25);
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    margin-top: 20px;
+}
+
+.ai-insight-title {
+    font-size: 18px;
+
+    font-weight: 600;
+
+    color: #FFFFFF;
+}
+
+.ai-insight-subtitle {
+    color: #8B95A7;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   FEEDBACK CARD
+========================================= */
+
+.feedback-card {
+    background-color: #0F1622;
+
+    border: 1px solid #1F2937;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    margin-bottom: 12px;
+}
+
+.feedback-text {
+    color: #D1D5DB;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.feedback-meta {
+    color: #64748B;
+
+    font-size: 11px;
+
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.stButton > button {
+    width: 100%;
+
+    border-radius: 10px;
+
+    border: 1px solid #334155;
+
+    background: linear-gradient(
+        135deg,
+        #2563EB,
+        #4F46E5
+    );
+
+    color: white;
+
+    font-weight: 600;
+
+    padding: 10px;
+
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    border-color: #60A5FA;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(37, 99, 235, 0.25);
+}
+
+
+/* =========================================
+   TEXT INPUT
+========================================= */
+
+textarea {
+    background-color: #0F1622 !important;
+
+    color: #FFFFFF !important;
+
+    border: 1px solid #263244 !important;
+
+    border-radius: 12px !important;
+}
+
+
+/* =========================================
+   DATAFRAME
+========================================= */
+
+div[data-testid="stDataFrame"] {
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    border: 1px solid #1F2937;
+}
