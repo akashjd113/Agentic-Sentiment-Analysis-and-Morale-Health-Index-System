@@ -9,3 +9,4 @@ nltk
 langchain
 langchain-groq
 plotly
+huggingface_hub
