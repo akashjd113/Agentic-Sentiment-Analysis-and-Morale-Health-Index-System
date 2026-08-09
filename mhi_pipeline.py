@@ -1,11 +1,39 @@
 import re
 import datetime
 import numpy as np
+import nltk
 
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
 from model_loader import load_models
+
+
+# ==========================================================
+# NLTK RESOURCE SETUP
+# ==========================================================
+
+def setup_nltk():
+
+    required_resources = {
+        "corpora/stopwords": "stopwords",
+        "corpora/wordnet": "wordnet",
+        "taggers/averaged_perceptron_tagger_eng": "averaged_perceptron_tagger_eng",
+    }
+
+    for resource_path, download_name in required_resources.items():
+
+        try:
+            nltk.data.find(resource_path)
+
+        except LookupError:
+            print(f"⬇️ Downloading NLTK resource: {download_name}")
+            nltk.download(download_name, quiet=True)
+
+    print("✅ NLTK resources ready")
+
+
+setup_nltk()
 
 
 # ==========================================================
