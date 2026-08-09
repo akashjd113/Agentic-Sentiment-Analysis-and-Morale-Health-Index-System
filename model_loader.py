@@ -11,7 +11,7 @@ from gensim.models import Word2Vec, KeyedVectors
 # ==========================================================
 
 HF_REPO_ID = "akashjd113/morale-ai-models"
-
+HF_TOKEN = os.getenv("HF_TOKEN")
 
 # ==========================================================
 # DOWNLOAD A MODEL FILE FROM HUGGING FACE
@@ -23,7 +23,8 @@ def download_model(filename):
 
     file_path = hf_hub_download(
         repo_id=HF_REPO_ID,
-        filename=filename
+        filename=filename,
+        token=HF_TOKEN
     )
 
     print(f"✅ {filename} downloaded")
