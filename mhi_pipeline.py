@@ -3,6 +3,25 @@ import datetime
 import numpy as np
 import nltk
 
+# ==========================================================
+# DOWNLOAD REQUIRED NLTK RESOURCES
+# ==========================================================
+
+NLTK_RESOURCES = [
+    ("corpora/stopwords", "stopwords"),
+    ("corpora/wordnet", "wordnet"),
+    ("corpora/omw-1.4", "omw-1.4"),
+    ("taggers/averaged_perceptron_tagger", "averaged_perceptron_tagger"),
+    ("taggers/averaged_perceptron_tagger_eng", "averaged_perceptron_tagger_eng"),
+]
+
+for resource_path, resource_name in NLTK_RESOURCES:
+    try:
+        nltk.data.find(resource_path)
+    except LookupError:
+        nltk.download(resource_name, quiet=True)
+
+
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
@@ -10,30 +29,17 @@ from model_loader import load_models
 
 
 # ==========================================================
-# NLTK RESOURCE SETUP
+# LOAD AI MODELS
 # ==========================================================
 
-def setup_nltk():
+(
+    sentiment_model,
+    emotion_model,
+    sentiment_w2v,
+    emotion_w2v,
+) = load_models()
 
-    required_resources = {
-        "corpora/stopwords": "stopwords",
-        "corpora/wordnet": "wordnet",
-        "taggers/averaged_perceptron_tagger_eng": "averaged_perceptron_tagger_eng",
-    }
-
-    for resource_path, download_name in required_resources.items():
-
-        try:
-            nltk.data.find(resource_path)
-
-        except LookupError:
-            print(f"⬇️ Downloading NLTK resource: {download_name}")
-            nltk.download(download_name, quiet=True)
-
-    print("✅ NLTK resources ready")
-
-
-setup_nltk()
+print("✅ AI Pipeline Ready!")
 
 
 # ==========================================================
@@ -42,11 +48,8 @@ setup_nltk()
 
 lemmatizer = WordNetLemmatizer()
 
-stop_words = set(
-    stopwords.words("english")
-)
+stop_words = set(stopwords.words("english"))
 
-# Keep important context words
 words_to_keep = {
     "not",
     "no",
@@ -79,10 +82,7 @@ def get_wordnet_pos(word):
         "R": wordnet.ADV,
     }
 
-    return tag_dict.get(
-        tag,
-        wordnet.NOUN
-    )
+    return tag_dict.get(tag, wordnet.NOUN)
 
 
 # ==========================================================
@@ -91,11 +91,7 @@ def get_wordnet_pos(word):
 
 def clean_text(text):
 
-    text = re.sub(
-        r"[^a-zA-Z]",
-        " ",
-        text
-    )
+    text = re.sub(r"[^a-zA-Z]", " ", text)
 
     text = text.lower()
 
@@ -107,26 +103,17 @@ def clean_text(text):
             get_wordnet_pos(word)
         )
         for word in words
-        if word not in stop_words
-        and len(word) > 1
+        if word not in stop_words and len(word) > 1
     ]
 
     return cleaned_words
 
 
 # ==========================================================
-# WORD2VEC SENTENCE VECTOR
+# WORD2VEC SENTENCE EMBEDDING
 # ==========================================================
 
-def get_sentence_vector(
-    word_list,
-    w2v_model
-):
-
-    """
-    Convert a list of words into
-    one averaged Word2Vec vector.
-    """
+def get_sentence_vector(word_list, w2v_model):
 
     valid_words = [
         word
@@ -134,8 +121,7 @@ def get_sentence_vector(
         if word in w2v_model.key_to_index
     ]
 
-    # No recognized words
-    if not valid_words:
+    if len(valid_words) == 0:
 
         return np.zeros(
             w2v_model.vector_size
@@ -156,35 +142,22 @@ def get_sentence_vector(
 # MORALE HEALTH INDEX
 # ==========================================================
 
-def calculate_mhi(
-    sent_num,
-    emo_num
-):
-
-    # ------------------------------------------------------
-    # SENTIMENT WEIGHTS
-    # ------------------------------------------------------
+def calculate_mhi(sent_num, emo_num):
 
     sentiment_weights = {
-        0: -5,   # Negative
-        1: 0,    # Neutral
-        2: 5,    # Positive
+        0: -5,
+        1: 0,
+        2: 5,
     }
-
-
-    # ------------------------------------------------------
-    # EMOTION WEIGHTS
-    # ------------------------------------------------------
 
     emotion_weights = {
-        0: -8,   # Sad
-        1: 0,    # Neutral
-        2: -9,   # Fear
-        3: 10,   # Happy
-        4: -10,  # Angry
-        5: 2,    # Surprise
+        0: -8,
+        1: 0,
+        2: -9,
+        3: 10,
+        4: -10,
+        5: 2,
     }
-
 
     sent_score = sentiment_weights.get(
         sent_num,
@@ -196,21 +169,11 @@ def calculate_mhi(
         0
     )
 
-
-    # ------------------------------------------------------
-    # WEIGHTED MHI
-    # ------------------------------------------------------
-
     raw_score = (
         sent_score * 0.4
     ) + (
         emo_score * 0.6
     )
-
-
-    # ------------------------------------------------------
-    # NORMALIZATION
-    # ------------------------------------------------------
 
     MIN_SCORE = -8
     MAX_SCORE = 8
@@ -220,7 +183,6 @@ def calculate_mhi(
         /
         (MAX_SCORE - MIN_SCORE)
     ) * 100
-
 
     return round(
         normalized,
@@ -232,25 +194,11 @@ def calculate_mhi(
 # MAIN PIPELINE
 # ==========================================================
 
-def process_live_feedback(
-    raw_text
-):
+def process_live_feedback(raw_text):
 
-    # ======================================================
-    # LOAD MODELS
-    # ======================================================
-
-    (
-        sentiment_model,
-        emotion_model,
-        sentiment_w2v,
-        emotion_w2v,
-    ) = load_models()
-
-
-    # ======================================================
-    # CLEAN TEXT
-    # ======================================================
+    # ---------------------------------------
+    # Clean Text
+    # ---------------------------------------
 
     tokenized_text = clean_text(
         raw_text
@@ -260,88 +208,58 @@ def process_live_feedback(
         tokenized_text
     )
 
-
-    # ======================================================
-    # SENTIMENT VECTOR
-    # ======================================================
+    # ---------------------------------------
+    # Sentence Embeddings
+    # ---------------------------------------
 
     sentiment_vector = get_sentence_vector(
         tokenized_text,
-        sentiment_w2v
+        sentiment_w2v,
     )
-
-
-    # ======================================================
-    # EMOTION VECTOR
-    # ======================================================
 
     emotion_vector = get_sentence_vector(
         tokenized_text,
-        emotion_w2v
+        emotion_w2v,
     )
 
-
-    # ======================================================
-    # SENTIMENT PREDICTION
-    # ======================================================
+    # ---------------------------------------
+    # Predictions
+    # ---------------------------------------
 
     sent_pred_num = int(
         sentiment_model.predict(
-            sentiment_vector.reshape(
-                1,
-                -1
-            )
+            sentiment_vector.reshape(1, -1)
         )[0]
     )
-
-
-    # ======================================================
-    # EMOTION PREDICTION
-    # ======================================================
 
     emo_pred_num = int(
         emotion_model.predict(
-            emotion_vector.reshape(
-                1,
-                -1
-            )
+            emotion_vector.reshape(1, -1)
         )[0]
     )
 
-
-    # ======================================================
-    # SENTIMENT LABELS
-    # ======================================================
+    # ---------------------------------------
+    # Sentiment Labels
+    # ---------------------------------------
 
     sentiment_labels = {
-
         0: "Negative 🔴",
-
         1: "Neutral 🟡",
-
         2: "Positive 🟢",
     }
 
-
-    # ======================================================
-    # EMOTION LABELS
-    # ======================================================
+    # ---------------------------------------
+    # Emotion Labels
+    # ---------------------------------------
 
     emotion_labels = {
-
         0: "Sad 😢",
-
         1: "Neutral 😐",
-
         2: "Fear 😨",
-
         3: "Happy 😊",
-
         4: "Angry 😡",
-
         5: "Surprise 😲",
     }
-
 
     final_sentiment = sentiment_labels.get(
         sent_pred_num,
@@ -353,37 +271,26 @@ def process_live_feedback(
         "Unknown"
     )
 
-
-    # ======================================================
+    # ---------------------------------------
     # MHI
-    # ======================================================
+    # ---------------------------------------
 
     mhi_score = calculate_mhi(
         sent_pred_num,
         emo_pred_num
     )
 
-
-    # ======================================================
-    # DATABASE DOCUMENT
-    # ======================================================
+    # ---------------------------------------
+    # MongoDB Document
+    # ---------------------------------------
 
     result = {
-
         "Date": datetime.datetime.now(),
-
         "Original_Text": raw_text,
-
         "Cleaned_text": cleaned_string,
-
         "Sentiment": final_sentiment,
-
         "Emotion": final_emotion,
-
-        "MHI_Score": float(
-            mhi_score
-        ),
+        "MHI_Score": float(mhi_score),
     }
-
 
     return result
