@@ -7,6 +7,6 @@ scikit-learn
 gensim
 nltk
 langchain
-langchain-groq
+google-generativeai
 plotly
 huggingface_hub
